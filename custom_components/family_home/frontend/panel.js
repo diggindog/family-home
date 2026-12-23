@@ -384,7 +384,11 @@ class FamilyHomePanel extends HTMLElement {
 
   fillAppearance() {
     const form = this.node("theme-form");
-    for (const [name, value] of Object.entries(this.saved)) form.elements.namedItem(name).value = value;
+    for (const input of form.querySelectorAll("input")) {
+      const value = this.saved[input.name];
+      if (input.type === "radio") input.checked = input.value === value;
+      else input.value = value;
+    }
     this.node("appearance-status").textContent = "";
     this.preview();
   }
