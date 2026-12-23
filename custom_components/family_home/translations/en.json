@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Family Home",
+        "description": "Select the sources used on Today. Leave a source blank to omit it.",
+        "data": {
+          "calendar": "Family calendar",
+          "dinner": "Dinner sensor",
+          "grocery": "Grocery list",
+          "costco": "Costco or second shopping list",
+          "light": "Quick-action light",
+          "skips": "ChoreOps daily skip sensor",
+          "chore_members": "ChoreOps member names, separated by commas"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Family Home is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family Home",
+        "description": "Select the sources used on Today. Leave a source blank to omit it.",
+        "data": {
+          "calendar": "Family calendar",
+          "dinner": "Dinner sensor",
+          "grocery": "Grocery list",
+          "costco": "Costco or second shopping list",
+          "light": "Quick-action light",
+          "skips": "ChoreOps daily skip sensor",
+          "chore_members": "ChoreOps member names, separated by commas"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+name: Check integration
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source and release metadata
+        run: |
+          python3 -m compileall -q custom_components/family_home
+          node --input-type=module --check < custom_components/family_home/frontend/panel.js
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("custom_components/family_home")
+          manifest = json.loads((root / "manifest.json").read_text())
+          json.loads(Path("hacs.json").read_text())
+          json.loads((root / "translations/en.json").read_text())
+          assert manifest["domain"] == root.name
+          tag = os.environ.get("GITHUB_REF", "").removeprefix("refs/tags/")
+          if os.environ.get("GITHUB_REF_TYPE") == "tag":
+              assert tag.removeprefix("v") == manifest["version"], "Release tag and manifest version must match"
+          PY

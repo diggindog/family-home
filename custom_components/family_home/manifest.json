@@ -1,0 +1,13 @@
+{
+  "domain": "family_home",
+  "name": "Family Home",
+  "codeowners": ["@diggindog"],
+  "config_flow": true,
+  "dependencies": ["panel_custom"],
+  "documentation": "https://github.com/diggindog/family-home",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/diggindog/family-home/issues",
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
